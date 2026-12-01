@@ -10,6 +10,7 @@ import {
   Sparkles,
   Terminal,
 } from "lucide-react";
+import { ScrollRevealCard } from "@/components/ScrollRevealCard";
 import { useLanguage } from "@/context/LanguageContext";
 import { CV_FILES, PORTFOLIO_DATA } from "@/data/portfolio";
 
@@ -52,7 +53,10 @@ export function HeroAbout() {
             </p>
 
             {/* About Me Card */}
-            <div className="mt-6 rounded-2xl border border-emerald-900/10 bg-white/90 p-5 shadow-sm backdrop-blur-xs sm:p-6">
+            <ScrollRevealCard
+              initialVisible
+              className="mt-6 rounded-2xl border border-emerald-900/10 bg-white/90 p-5 shadow-sm backdrop-blur-xs sm:p-6"
+            >
               <div className="mb-3 flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-emerald-800">
                   <Terminal className="h-4 w-4 text-emerald-600" />
@@ -68,7 +72,7 @@ export function HeroAbout() {
                   <p key={idx}>{paragraph}</p>
                 ))}
               </div>
-            </div>
+            </ScrollRevealCard>
 
             {/* Bilingual CV Download Controls */}
             <div className="mt-6">
@@ -102,7 +106,7 @@ export function HeroAbout() {
             <div className="relative mx-auto max-w-sm">
               {/* Decorative botanical green card frame */}
               <div className="absolute -inset-3 rounded-3xl bg-gradient-to-br from-emerald-800/20 via-emerald-500/15 to-teal-700/20 blur-sm" />
-              <div className="relative overflow-hidden rounded-3xl border border-emerald-900/15 bg-white p-3 shadow-xl shadow-emerald-950/10">
+              <div className="relative overflow-hidden rounded-3xl border border-emerald-900/15 bg-white p-3 shadow-xl shadow-emerald-950/10 transition-transform duration-300 hover:-translate-y-1">
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-emerald-950">
                   <Image
                     src="/images/profile.jpg"
@@ -134,9 +138,11 @@ export function HeroAbout() {
 
             {/* 3 KPI Mini Cards */}
             <div className="mt-5 grid grid-cols-3 gap-2.5 sm:gap-3">
-              {hero.kpis.map((kpi) => (
-                <div
+              {hero.kpis.map((kpi, idx) => (
+                <ScrollRevealCard
                   key={kpi.label}
+                  delayMs={idx * 60}
+                  initialVisible
                   className="rounded-2xl border border-emerald-900/10 bg-white p-3 shadow-xs"
                 >
                   <p className="font-mono text-sm font-bold text-emerald-800 sm:text-base">
@@ -148,7 +154,7 @@ export function HeroAbout() {
                   <p className="mt-0.5 text-[11px] leading-snug text-slate-500">
                     {kpi.sub}
                   </p>
-                </div>
+                </ScrollRevealCard>
               ))}
             </div>
           </div>

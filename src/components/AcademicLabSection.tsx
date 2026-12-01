@@ -7,6 +7,7 @@ import {
   GraduationCap,
   Sparkles,
 } from "lucide-react";
+import { ScrollRevealCard } from "@/components/ScrollRevealCard";
 import { useLanguage } from "@/context/LanguageContext";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
@@ -61,11 +62,10 @@ export function AcademicLabSection() {
                 key={key}
                 type="button"
                 onClick={() => setFilter(key)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                  filter === key
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${filter === key
                     ? "bg-emerald-800 text-white"
                     : "text-slate-600 hover:bg-emerald-50 hover:text-emerald-900"
-                }`}
+                  }`}
               >
                 {academic.filterLabels[key]}
               </button>
@@ -74,28 +74,31 @@ export function AcademicLabSection() {
         </div>
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {filteredCourses.map((course) => (
-            <div
-              key={course.id}
-              className="flex flex-col justify-between rounded-2xl border border-emerald-900/10 bg-white p-4.5 shadow-xs transition-all hover:border-emerald-700/30 hover:shadow-sm"
-            >
-              <div>
-                <span
-                  className={`inline-block rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold ${trackBadgeStyle(
-                    course.track
-                  )}`}
+              {filteredCourses.map((course, idx) => (
+                <ScrollRevealCard
+                  key={course.id}
+                  delayMs={idx * 45}
+                  className="rounded-2xl border border-emerald-900/10 bg-white p-4.5 shadow-xs"
                 >
-                  {course.trackLabel}
-                </span>
-                <h4 className="mt-3 text-sm font-bold leading-snug text-slate-900">
-                  {course.title}
-                </h4>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                  {course.description}
-                </p>
-              </div>
-            </div>
-          ))}
+                    <div className="flex h-full flex-col justify-between">
+                      <div>
+                        <span
+                          className={`inline-block rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold ${trackBadgeStyle(
+                            course.track
+                          )}`}
+                        >
+                          {course.trackLabel}
+                        </span>
+                        <h4 className="mt-3 text-sm font-bold leading-snug text-slate-900 transition-colors group-hover:text-emerald-900">
+                          {course.title}
+                        </h4>
+                        <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                          {course.description}
+                        </p>
+                      </div>
+                    </div>
+                </ScrollRevealCard>
+              ))}
         </div>
       </div>
 
@@ -112,52 +115,55 @@ export function AcademicLabSection() {
         </p>
 
         <div className="mt-5 grid gap-5 lg:grid-cols-3">
-          {academic.labConcepts.map((item) => (
-            <article
-              key={item.id}
-              className="flex flex-col justify-between rounded-2xl border border-emerald-900/12 bg-gradient-to-b from-white to-emerald-50/40 p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-emerald-700/35 hover:shadow-md"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-900">
-                    <Sparkles className="h-3 w-3 text-emerald-700" />
-                    {item.badge}
-                  </span>
-                  <span className="font-mono text-[11px] font-semibold text-emerald-700">
-                    {item.metricValue}
-                  </span>
-                </div>
+              {academic.labConcepts.map((item, idx) => (
+                <ScrollRevealCard
+                  key={item.id}
+                  delayMs={idx * 80}
+                  className="rounded-2xl border border-emerald-900/12 bg-gradient-to-b from-white to-emerald-50/40 p-6 shadow-xs"
+                >
+                      <article className="flex h-full flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-900">
+                              <Sparkles className="h-3 w-3 text-emerald-700" />
+                              {item.badge}
+                            </span>
+                            <span className="font-mono text-[11px] font-semibold text-emerald-700">
+                              {item.metricValue}
+                            </span>
+                          </div>
 
-                <h4 className="mt-4 text-base font-bold text-slate-900">
-                  {item.title}
-                </h4>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                  {item.context}
-                </p>
-                <p className="mt-2.5 rounded-xl border border-emerald-900/10 bg-white/90 p-3 text-xs leading-relaxed text-slate-700">
-                  {item.outcome}
-                </p>
-              </div>
+                          <h4 className="mt-4 text-base font-bold text-slate-900 transition-colors group-hover:text-emerald-900">
+                            {item.title}
+                          </h4>
+                          <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                            {item.context}
+                          </p>
+                          <p className="mt-2.5 rounded-xl border border-emerald-900/10 bg-white/90 p-3 text-xs leading-relaxed text-slate-700">
+                            {item.outcome}
+                          </p>
+                        </div>
 
-              <div className="mt-4 flex flex-wrap gap-1.5 pt-2">
-                {item.tools.map((tool) => (
-                  <span
-                    key={tool}
-                    className="rounded-md border border-emerald-800/15 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-900"
-                  >
-                    {tool}
-                  </span>
-                ))}
-              </div>
-            </article>
+                  <div className="mt-4 flex flex-wrap gap-1.5 pt-2">
+                    {item.tools.map((tool) => (
+                      <span
+                        key={tool}
+                        className="rounded-md border border-emerald-800/15 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-900 transition-colors group-hover:bg-emerald-50"
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+            </ScrollRevealCard>
           ))}
-        </div>
       </div>
+    </div>
 
-      {/* Education Timeline Cards */}
-      <div className="mt-12 rounded-3xl border border-emerald-900/10 bg-white p-6 shadow-xs sm:p-8">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800">
+      {/* Education Timeline Cards */ }
+    <ScrollRevealCard className="mt-12 rounded-3xl border border-emerald-900/10 bg-white p-6 shadow-xs sm:p-8">
+      <div className="flex items-center gap-2.5">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800 transition-colors group-hover:bg-emerald-800 group-hover:text-white">
             <GraduationCap className="h-5 w-5" />
           </div>
           <div>
@@ -174,7 +180,7 @@ export function AcademicLabSection() {
           {education.items.map((edu) => (
             <div
               key={edu.institution}
-              className="rounded-2xl border border-emerald-900/10 bg-[#f6fbf8] p-5"
+              className="rounded-2xl border border-emerald-900/10 bg-[#f6fbf8] p-5 transition-all hover:border-emerald-500/40 hover:bg-emerald-50/70"
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h4 className="text-base font-bold text-slate-900">
@@ -193,7 +199,7 @@ export function AcademicLabSection() {
             </div>
           ))}
         </div>
-      </div>
-    </section>
+    </ScrollRevealCard>
+  </section>
   );
 }
