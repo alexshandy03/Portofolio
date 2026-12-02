@@ -36,7 +36,7 @@ export function HowIWork() {
   return (
     <section
       id="how-i-work"
-      className="relative overflow-hidden border-y border-emerald-900/10 bg-gradient-to-b from-[#eef8f2] via-[#f6fbf8] to-white py-14 sm:py-16"
+      className="relative overflow-hidden border-y border-emerald-900/10 bg-gradient-to-b from-[#eef8f2] via-[#f6fbf8] to-white py-12 sm:py-16"
     >
       <div className="pointer-events-none absolute -right-16 top-10 h-64 w-64 rounded-full bg-emerald-400/10 blur-3xl" />
       <div className="pointer-events-none absolute -left-20 bottom-0 h-56 w-56 rounded-full bg-teal-400/10 blur-3xl" />

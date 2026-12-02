@@ -32,7 +32,7 @@ export function AcademicLabSection() {
   };
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       {/* Section Header */}
       <div className="max-w-2xl">
         <p className="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-700">
@@ -48,21 +48,21 @@ export function AcademicLabSection() {
 
       {/* Semester 1 Coursework Filterable Cards */}
       <div className="mt-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-2">
-            <BookOpen className="h-5 w-5 text-emerald-700" />
-            <h3 className="text-lg font-bold text-slate-900">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+          <div className="flex items-start gap-2 sm:items-center">
+            <BookOpen className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700 sm:mt-0" />
+            <h3 className="text-base font-bold leading-snug text-slate-900 sm:text-lg">
               {academic.courseworkHeading}
             </h3>
           </div>
 
-          <div className="flex flex-wrap gap-1.5 rounded-xl border border-emerald-900/10 bg-white p-1 shadow-2xs">
+          <div className="flex w-full flex-wrap gap-1.5 rounded-xl border border-emerald-900/10 bg-white p-1 shadow-2xs lg:w-auto lg:max-w-full">
             {(["all", "math", "data", "design"] as TrackFilter[]).map((key) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => setFilter(key)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${filter === key
+                className={`min-h-9 flex-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer sm:flex-none sm:px-3 sm:text-xs ${filter === key
                     ? "bg-emerald-800 text-white"
                     : "text-slate-600 hover:bg-emerald-50 hover:text-emerald-900"
                   }`}

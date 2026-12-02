@@ -10,6 +10,7 @@ import {
   Sparkles,
   Terminal,
 } from "lucide-react";
+import { DownloadPortfolioButton } from "@/components/DownloadPortfolioButton";
 import { ScrollRevealCard } from "@/components/ScrollRevealCard";
 import { useLanguage } from "@/context/LanguageContext";
 import { CV_FILES, PORTFOLIO_DATA } from "@/data/portfolio";
@@ -45,25 +46,25 @@ export function HeroAbout() {
             <p className="font-mono text-sm font-medium text-emerald-700">
               {hero.greeting}
             </p>
-            <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+            <h1 className="mt-1 text-[1.75rem] font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
               {hero.name}
             </h1>
-            <p className="mt-3 text-base font-semibold text-emerald-900/90 sm:text-lg">
+            <p className="mt-3 text-sm font-semibold leading-snug text-emerald-900/90 sm:text-lg">
               {hero.roleHeadline}
             </p>
 
             {/* About Me Card */}
             <ScrollRevealCard
               initialVisible
-              className="mt-6 rounded-2xl border border-emerald-900/10 bg-white/90 p-5 shadow-sm backdrop-blur-xs sm:p-6"
+              className="mt-6 rounded-2xl border border-emerald-900/10 bg-white/90 p-4 shadow-sm backdrop-blur-xs sm:p-6"
             >
-              <div className="mb-3 flex items-center justify-between">
+              <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-emerald-800">
-                  <Terminal className="h-4 w-4 text-emerald-600" />
+                  <Terminal className="h-4 w-4 shrink-0 text-emerald-600" />
                   {hero.aboutTitle}
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
-                  <MapPin className="h-3.5 w-3.5 text-emerald-700" />
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
                   {hero.location}
                 </span>
               </div>
@@ -80,23 +81,24 @@ export function HeroAbout() {
                 <FileText className="h-3.5 w-3.5 text-emerald-700" />
                 {hero.cvSectionLabel}
               </p>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <a
                   href={CV_FILES.id}
                   download="CV-Alexandra-Brigita-Shandy-ID.pdf"
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-800 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-emerald-950/20 transition-all hover:-translate-y-0.5 hover:bg-emerald-900"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-emerald-950/20 transition-all hover:bg-emerald-900 [@media(hover:hover)]:hover:-translate-y-0.5"
                 >
-                  <Download className="h-4 w-4" />
+                  <Download className="h-4 w-4 shrink-0" />
                   {hero.downloadCvId}
                 </a>
                 <a
                   href={CV_FILES.en}
                   download="CV-Alexandra-Brigita-Shandy-EN.pdf"
-                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-800/25 bg-white px-5 py-3 text-sm font-semibold text-emerald-900 shadow-xs transition-all hover:-translate-y-0.5 hover:border-emerald-700 hover:bg-emerald-50"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-emerald-800/25 bg-white px-5 py-3 text-sm font-semibold text-emerald-900 shadow-xs transition-all hover:border-emerald-700 hover:bg-emerald-50 [@media(hover:hover)]:hover:-translate-y-0.5"
                 >
-                  <Download className="h-4 w-4 text-emerald-700" />
+                  <Download className="h-4 w-4 shrink-0 text-emerald-700" />
                   {hero.downloadCvEn}
                 </a>
+                <DownloadPortfolioButton />
               </div>
             </div>
           </div>
@@ -137,7 +139,7 @@ export function HeroAbout() {
             </div>
 
             {/* 3 KPI Mini Cards */}
-            <div className="mt-5 grid grid-cols-3 gap-2.5 sm:gap-3">
+            <div className="mt-5 grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-3 sm:gap-3">
               {hero.kpis.map((kpi, idx) => (
                 <ScrollRevealCard
                   key={kpi.label}
@@ -151,7 +153,7 @@ export function HeroAbout() {
                   <p className="mt-0.5 text-xs font-semibold text-slate-900">
                     {kpi.label}
                   </p>
-                  <p className="mt-0.5 text-[11px] leading-snug text-slate-500">
+                  <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-slate-500">
                     {kpi.sub}
                   </p>
                 </ScrollRevealCard>

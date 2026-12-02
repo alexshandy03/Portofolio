@@ -89,7 +89,7 @@ export function ScrollRevealCard({
       style={{
         transitionDelay: isVisible ? `${delayMs}ms` : "0ms",
       }}
-      className={`group relative overflow-hidden transition-all duration-500 ease-out will-change-transform motion-reduce:transform-none motion-reduce:opacity-100 hover:-translate-y-1.5 hover:border-emerald-500/60 hover:ring-2 hover:ring-emerald-500/25 hover:shadow-xl hover:shadow-emerald-950/10 ${isVisible
+      className={`group relative overflow-hidden transition-all duration-500 ease-out will-change-transform motion-reduce:transform-none motion-reduce:opacity-100 [@media(hover:hover)]:hover:-translate-y-1.5 [@media(hover:hover)]:hover:border-emerald-500/60 [@media(hover:hover)]:hover:ring-2 [@media(hover:hover)]:hover:ring-emerald-500/25 [@media(hover:hover)]:hover:shadow-xl [@media(hover:hover)]:hover:shadow-emerald-950/10 ${isVisible
           ? "opacity-100 translate-y-0 scale-100"
           : `opacity-0 ${hiddenTransform}`
         } ${className}`}
@@ -97,7 +97,7 @@ export function ScrollRevealCard({
       {/* Interactive cursor-following emerald hover highlight */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300 max-md:hidden"
         style={{
           opacity: spot.active ? 1 : 0,
           background: `radial-gradient(360px circle at ${spot.x}% ${spot.y}%, rgba(16, 185, 129, 0.14), transparent 65%)`,
@@ -106,7 +106,7 @@ export function ScrollRevealCard({
       {/* Top subtle highlight bar on hover */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-600 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-600 opacity-0 transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-100"
       />
       <div className="relative z-10 h-full">{children}</div>
     </div>

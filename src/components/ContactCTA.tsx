@@ -69,9 +69,9 @@ export function ContactCTA() {
   return (
     <section
       id="contact"
-      className="mx-auto max-w-6xl px-4 pb-16 pt-4 sm:px-6 lg:px-8"
+      className="mx-auto max-w-6xl px-4 pb-12 pt-4 sm:px-6 sm:pb-16 lg:px-8"
     >
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#042f24] via-[#064e3b] to-[#047857] p-7 text-white shadow-xl shadow-emerald-950/15 sm:p-10 lg:p-12">
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#042f24] via-[#064e3b] to-[#047857] p-5 text-white shadow-xl shadow-emerald-950/15 sm:rounded-3xl sm:p-10 lg:p-12">
         {/* Decorative subtle grid & glow */}
         <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-emerald-400/20 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-teal-300/15 blur-3xl" />
@@ -104,7 +104,7 @@ export function ContactCTA() {
                     ? undefined
                     : "noopener noreferrer"
                 }
-                className={`group flex items-center justify-between gap-3 rounded-2xl p-4 transition-all hover:-translate-y-0.5 ${
+                className={`group flex min-h-[4.25rem] items-center justify-between gap-3 rounded-2xl p-3.5 transition-all sm:p-4 [@media(hover:hover)]:hover:-translate-y-0.5 ${
                   btn.primary
                     ? "bg-white text-emerald-950 shadow-md hover:bg-emerald-50"
                     : "border border-emerald-300/25 bg-emerald-950/35 text-white hover:border-emerald-200/50 hover:bg-emerald-950/55"

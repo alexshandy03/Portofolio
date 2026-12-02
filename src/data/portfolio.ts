@@ -70,6 +70,8 @@ export interface PortfolioContent {
     cvSectionLabel: string;
     downloadCvEn: string;
     downloadCvId: string;
+    downloadPortfolioPdf: string;
+    downloadPortfolioLoading: string;
     kpis: { value: string; label: string; sub: string }[];
   };
   toolkit: {
@@ -123,6 +125,12 @@ export interface PortfolioContent {
     workLabel: string;
     orgLabel: string;
     items: ExperienceItem[];
+  };
+  projectsSection: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    viewProjectCta: string;
   };
   academic: {
     eyebrow: string;
@@ -184,6 +192,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
       links: [
         { id: "about", label: "About Me" },
         { id: "how-i-work", label: "How I Work" },
+        { id: "projects", label: "Proyek" },
         { id: "experience", label: "Experience" },
         { id: "contact", label: "Contact" },
       ],
@@ -204,6 +213,8 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
       cvSectionLabel: "Unduh CV (Format ATS PDF)",
       downloadCvEn: "Download CV (English)",
       downloadCvId: "Unduh CV (Indonesia)",
+      downloadPortfolioPdf: "Unduh Portfolio (PDF)",
+      downloadPortfolioLoading: "Mengunduh…",
       kpis: [
         {
           value: "3+ Tahun",
@@ -504,6 +515,13 @@ ORDER BY butuh_lpj DESC;`,
         },
       ],
     },
+    projectsSection: {
+      eyebrow: "Proyek Data Analytics",
+      title: "Studi Kasus dari Kelas ke Insight",
+      subtitle:
+        "Empat deliverable kuliah yang menerapkan statistik, visualisasi, algoritma, dan machine learning ke pertanyaan bisnis nyata.",
+      viewProjectCta: "Lihat proyek",
+    },
     academic: {
       eyebrow: "Akademik & Learning Lab",
       title: "Fondasi Mata Kuliah Semester 1 & Konsep Terapan",
@@ -669,6 +687,7 @@ ORDER BY butuh_lpj DESC;`,
       links: [
         { id: "about", label: "About Me" },
         { id: "how-i-work", label: "How I Work" },
+        { id: "projects", label: "Projects" },
         { id: "experience", label: "Experience" },
         { id: "contact", label: "Contact" },
       ],
@@ -689,6 +708,8 @@ ORDER BY butuh_lpj DESC;`,
       cvSectionLabel: "Download CV (ATS PDF Format)",
       downloadCvEn: "Download CV (English)",
       downloadCvId: "Unduh CV (Indonesia)",
+      downloadPortfolioPdf: "Download Portfolio (PDF)",
+      downloadPortfolioLoading: "Generating…",
       kpis: [
         {
           value: "3+ Years",
@@ -988,6 +1009,13 @@ ORDER BY needs_lpj DESC;`,
           tags: ["Competition PIC", "Matrix & Rundown", "Cross-Division Sync", "Participant Comms"],
         },
       ],
+    },
+    projectsSection: {
+      eyebrow: "Data Analytics Projects",
+      title: "From Classroom Cases to Business Insight",
+      subtitle:
+        "Four course deliverables that apply statistics, visualization, algorithms, and machine learning to real business questions.",
+      viewProjectCta: "View project",
     },
     academic: {
       eyebrow: "Academics & Learning Lab",

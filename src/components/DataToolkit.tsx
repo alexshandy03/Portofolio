@@ -51,7 +51,7 @@ export function DataToolkit() {
   };
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
       <div className="max-w-2xl">
         <p className="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-700">
           {toolkit.eyebrow}
@@ -109,23 +109,23 @@ export function DataToolkit() {
                       delayMs={60}
                       className="rounded-2xl border border-emerald-950/20 bg-[#06281e] text-emerald-50 shadow-lg lg:col-span-7"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-800/60 bg-[#041d15] px-4 py-3">
-                        <div className="flex items-center gap-2">
-                          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                          <span className="h-2.5 w-2.5 rounded-full bg-teal-400/70" />
-                          <span className="h-2.5 w-2.5 rounded-full bg-emerald-200/40" />
-                          <span className="ml-2 font-mono text-xs text-emerald-200/80">
+                      <div className="flex flex-col gap-3 border-b border-emerald-800/60 bg-[#041d15] px-3 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-4">
+                        <div className="flex min-w-0 items-center gap-2">
+                          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400" />
+                          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-teal-400/70" />
+                          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-200/40" />
+                          <span className="ml-2 truncate font-mono text-xs text-emerald-200/80">
                             {currentTab.filename}
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-1 rounded-lg bg-emerald-950/90 p-1">
+                        <div className="flex w-full items-center gap-1 rounded-lg bg-emerald-950/90 p-1 sm:w-auto">
                           {toolkit.tabs.map((tab) => (
                             <button
                               key={tab.id}
                               type="button"
                               onClick={() => setActiveTab(tab.id)}
-                              className={`rounded-md px-2.5 py-1 font-mono text-xs font-semibold transition-colors cursor-pointer ${activeTab === tab.id
+                              className={`min-h-9 flex-1 rounded-md px-2.5 py-1.5 font-mono text-[11px] font-semibold transition-colors cursor-pointer sm:flex-none sm:text-xs ${activeTab === tab.id
                                   ? "bg-emerald-500 text-emerald-950"
                                   : "text-emerald-200/80 hover:text-white"
                                 }`}
@@ -136,13 +136,13 @@ export function DataToolkit() {
                         </div>
                       </div>
 
-                      <div className="p-5">
+                      <div className="p-3.5 sm:p-5">
                         <p className="mb-3 text-xs leading-relaxed text-emerald-200/90">
                           {currentTab.caption}
                         </p>
 
                         {currentTab.id !== "bi" && currentTab.code ? (
-                          <pre className="overflow-x-auto rounded-xl border border-emerald-800/50 bg-[#031610] p-4 font-mono text-xs leading-relaxed text-emerald-100">
+                          <pre className="max-w-full overflow-x-auto rounded-xl border border-emerald-800/50 bg-[#031610] p-3 font-mono text-[11px] leading-relaxed text-emerald-100 sm:p-4 sm:text-xs">
                             <code>{currentTab.code}</code>
                           </pre>
                         ) : (

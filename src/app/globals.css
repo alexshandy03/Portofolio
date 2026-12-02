@@ -16,12 +16,23 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  overflow-x: clip;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-plus-jakarta);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 .bg-data-grid {
@@ -53,5 +64,75 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee {
     animation: none;
+  }
+}
+
+@keyframes snippet-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.snippet-float {
+  animation-name: snippet-float;
+  animation-duration: 5.5s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.snippet-card {
+  will-change: opacity, transform;
+}
+
+.snippet-card-visible .snippet-float {
+  animation-play-state: running;
+}
+
+.snippet-card:not(.snippet-card-visible) .snippet-float {
+  animation-play-state: paused;
+}
+
+.floating-snippets-mask {
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 72%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 72%,
+    transparent 100%
+  );
+}
+
+.floating-snippets-mask-right {
+  mask-image: linear-gradient(
+    to left,
+    #000 0%,
+    #000 72%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to left,
+    #000 0%,
+    #000 72%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snippet-float {
+    animation: none;
+  }
+
+  .snippet-card {
+    transition: none !important;
   }
 }

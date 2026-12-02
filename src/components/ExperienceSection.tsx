@@ -27,7 +27,7 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="border-y border-emerald-900/10 bg-white/70 py-14 sm:py-16"
+      className="border-y border-emerald-900/10 bg-white/70 py-12 sm:py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
