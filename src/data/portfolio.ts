@@ -90,6 +90,30 @@ export interface PortfolioContent {
     adminSkills: string[];
     personalSkills: string[];
   };
+  howIWork: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    paragraphs: string[];
+    profiles: {
+      framework: string;
+      value: string;
+      detail: string;
+    }[];
+    pillars: {
+      id: string;
+      title: string;
+      description: string;
+    }[];
+    bigFiveTitle: string;
+    bigFive: {
+      id: string;
+      label: string;
+      score: number;
+      level: string;
+      note: string;
+    }[];
+  };
   experience: {
     eyebrow: string;
     title: string;
@@ -159,6 +183,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
       brandRole: "Portofolio Data Science",
       links: [
         { id: "about", label: "About Me" },
+        { id: "how-i-work", label: "How I Work" },
         { id: "experience", label: "Experience" },
         { id: "contact", label: "Contact" },
       ],
@@ -171,8 +196,8 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
         "Mahasiswi Data Science Semester 1 · Staf Laboratorium & Lingkungan Hidup · Intern SGA",
       aboutTitle: "Tentang Saya",
       aboutBody: [
-        "Saya adalah mahasiswi semester pertama Program Studi Data Science di Cakrawala University yang juga berkarier sebagai profesional di bidang operasional pendidikan. Di siang hari saya bekerja sebagai Staf Lingkungan Hidup dan Laboran di sekolah menengah atas, dan di malam hari saya menempuh perkuliahan Data Science.",
-        "Dengan pengalaman lebih dari tiga tahun mengelola inventaris laboratorium, memfasilitasi praktikum, menyusun laporan pertanggungjawaban (LPJ), serta aktif sebagai Intern SGA yang dipercaya menjadi PIC Lomba Stand Up Comedy di Cakrawala Arena, saya terbiasa bekerja teliti, terstruktur, dan kini sedang membangun fondasi kuat di Python, MySQL, Power BI, dan Tableau.",
+        "Saya adalah mahasiswi semester pertama Program Studi Data Science di Cakrawala University yang juga berkarier di operasional pendidikan. Siang hari saya bekerja sebagai Staf Lingkungan Hidup dan Laboran di SMA; malam hari saya kuliah Data Science — ritme yang melatih saya berpikir cepat, beradaptasi, dan tetap rapi dalam eksekusi.",
+        "Dengan lebih dari tiga tahun mengelola inventaris laboratorium, memfasilitasi praktikum, menyusun LPJ, serta menjadi PIC Lomba Stand Up Comedy di Cakrawala Arena, saya menggabungkan rasa ingin tahu analitis dengan komunikasi yang aktif. Kini saya membangun fondasi kuat di Python, MySQL, Power BI, dan Tableau untuk mengubah observasi lapangan menjadi keputusan berbasis data.",
       ],
       location: "Bekasi, Jawa Barat, Indonesia",
       scheduleBadge: "Kerja Siang · Kuliah Malam",
@@ -324,6 +349,95 @@ ORDER BY butuh_lpj DESC;`,
         "Komunikasi Peserta & Tim",
         "Kerja Sama Tim",
         "Kemampuan Beradaptasi",
+      ],
+    },
+    howIWork: {
+      eyebrow: "Cara Saya Bekerja",
+      title: "How I Work",
+      subtitle:
+        "Gaya kerja saya dibentuk oleh profil ENTP-A dan minat RIASEC Investigative–Social: analitis, komunikatif, dan senang menguji gagasan hingga menjadi solusi yang bisa dijalankan.",
+      paragraphs: [
+        "Sebagai ENTP-A (Ahli Debat), saya nyaman mempertanyakan asumsi, menghubungkan ide yang tampak terpisah, dan membawa diskusi menuju opsi yang lebih tajam. Di ruang data maupun operasional, saya tidak berhenti pada “sudah biasa dilakukan” — saya ingin tahu mengapa pola itu muncul dan bagaimana cara memperbaikinya.",
+        "Hasil RIASEC saya menempatkan Investigative dan Social sebagai skor tertinggi. Artinya saya senang meneliti, mengurai masalah kompleks, dan sekaligus bekerja dengan orang: menjelaskan temuan, memfasilitasi praktikum, serta mengoordinasikan tim event agar semua pihak bergerak searah.",
+        "Extraversion yang tinggi membuat saya energik dalam kolaborasi dan presentasi gagasan, sementara skor Conscientiousness yang seimbang membantu saya tetap terstruktur saat menyusun inventaris, LPJ, dan rencana kerja. Kombinasi ini yang saya bawa ke perjalanan Data Science: rasa ingin tahu yang aktif, komunikasi yang jelas, dan eksekusi yang bisa dipertanggungjawabkan.",
+      ],
+      profiles: [
+        {
+          framework: "MBTI",
+          value: "ENTP-A · Ahli Debat",
+          detail:
+            "Cepat melihat peluang, senang menguji ide, dan membawa energi ke diskusi solusi.",
+        },
+        {
+          framework: "RIASEC",
+          value: "Investigative + Social",
+          detail:
+            "Analitis & penasaran (16) berpadu dengan orientasi orang & kolaborasi (16).",
+        },
+      ],
+      pillars: [
+        {
+          id: "probe",
+          title: "Uji Gagasan, Cari Pola",
+          description:
+            "Saya mulai dari pertanyaan tajam: data apa yang hilang, asumsi mana yang lemah, dan sinyal apa yang bisa diukur.",
+        },
+        {
+          id: "connect",
+          title: "Hubungkan Orang & Insight",
+          description:
+            "Temuan baru berharga jika bisa dijelaskan. Saya menerjemahkan observasi lab, event, dan data menjadi bahasa yang dipahami tim.",
+        },
+        {
+          id: "build",
+          title: "Ubah Ide Jadi Sistem",
+          description:
+            "Dari brainstorming ke checklist, query, dashboard, atau rundown — saya mendorong ide sampai punya bentuk operasional.",
+        },
+        {
+          id: "adapt",
+          title: "Adaptif, Tetap Bertanggung Jawab",
+          description:
+            "Jadwal kerja–kuliah yang padat melatih saya bergerak cepat tanpa mengorbankan ketelitian dokumentasi dan follow-up.",
+        },
+      ],
+      bigFiveTitle: "Big Five · Snapshot Kerja Saya",
+      bigFive: [
+        {
+          id: "o",
+          label: "Keterbukaan",
+          score: 51,
+          level: "Rata-rata",
+          note: "Terbuka pada ide baru tanpa kehilangan fokus praktis.",
+        },
+        {
+          id: "c",
+          label: "Kehati-hatian",
+          score: 51,
+          level: "Rata-rata",
+          note: "Cukup terstruktur untuk inventaris, LPJ, dan tenggat.",
+        },
+        {
+          id: "e",
+          label: "Ekstraversi",
+          score: 66,
+          level: "Tinggi",
+          note: "Energi tinggi untuk koordinasi, presentasi, dan diskusi.",
+        },
+        {
+          id: "a",
+          label: "Keramahan",
+          score: 49,
+          level: "Rata-rata",
+          note: "Kolaboratif, tetap tegas saat menantang ide yang lemah.",
+        },
+        {
+          id: "n",
+          label: "Neurotisisme",
+          score: 43,
+          level: "Rata-rata",
+          note: "Stabil cukup untuk menanggung tekanan kerja + kuliah.",
+        },
       ],
     },
     experience: {
@@ -554,6 +668,7 @@ ORDER BY butuh_lpj DESC;`,
       brandRole: "Data Science Portfolio",
       links: [
         { id: "about", label: "About Me" },
+        { id: "how-i-work", label: "How I Work" },
         { id: "experience", label: "Experience" },
         { id: "contact", label: "Contact" },
       ],
@@ -566,8 +681,8 @@ ORDER BY butuh_lpj DESC;`,
         "1st-Semester Data Science Student · Lab & Environmental Staff · SGA Intern",
       aboutTitle: "About Me",
       aboutBody: [
-        "I am a first-semester Data Science undergraduate at Cakrawala University and a working professional in educational operations. By day, I serve as Environmental Staff and Laboratory Staff at a senior high school; by night, I pursue my Data Science degree.",
-        "With over three years of hands-on experience managing laboratory inventory, facilitating student practicums, compiling procurement accountability reports (LPJ), and serving as an SGA Intern entrusted as the PIC for Cakrawala Arena's Stand Up Comedy competition, I bring strong organization, reliability, and a growing foundation in Python, MySQL, Power BI, and Tableau.",
+        "I am a first-semester Data Science undergraduate at Cakrawala University and a working professional in educational operations. By day I serve as Environmental Staff and Laboratory Staff at a senior high school; by night I study Data Science — a rhythm that trains me to think quickly, adapt, and still execute with care.",
+        "With over three years managing laboratory inventory, facilitating practicums, compiling LPJ reports, and leading as PIC for Cakrawala Arena’s Stand Up Comedy competition, I combine analytical curiosity with active communication. I am now building a strong foundation in Python, MySQL, Power BI, and Tableau to turn field observations into data-informed decisions.",
       ],
       location: "Bekasi, West Java, Indonesia",
       scheduleBadge: "Work by Day · Study by Night",
@@ -719,6 +834,95 @@ ORDER BY needs_lpj DESC;`,
         "Participant & Team Communication",
         "Teamwork & Collaboration",
         "Adaptability",
+      ],
+    },
+    howIWork: {
+      eyebrow: "Working Style",
+      title: "How I Work",
+      subtitle:
+        "My working style is shaped by an ENTP-A profile and Investigative–Social RIASEC interests: analytical, communicative, and eager to pressure-test ideas until they become workable solutions.",
+      paragraphs: [
+        "As an ENTP-A (Debater), I am comfortable challenging assumptions, connecting ideas that seem unrelated, and steering discussions toward sharper options. In both data and operations work, I rarely settle for “this is how we always do it” — I want to understand why a pattern appears and how to improve it.",
+        "My RIASEC results place Investigative and Social at the top. That means I enjoy researching and unpacking complex problems, while also working closely with people: explaining findings, facilitating practicums, and aligning event teams so everyone moves in the same direction.",
+        "High Extraversion gives me energy for collaboration and presenting ideas, while balanced Conscientiousness keeps me structured when managing inventory, LPJ reports, and deadlines. That mix is what I bring into Data Science: active curiosity, clear communication, and accountable execution.",
+      ],
+      profiles: [
+        {
+          framework: "MBTI",
+          value: "ENTP-A · Debater",
+          detail:
+            "Quick to spot openings, eager to test ideas, and energizing in solution-focused discussions.",
+        },
+        {
+          framework: "RIASEC",
+          value: "Investigative + Social",
+          detail:
+            "Analytical curiosity (16) paired with people-oriented collaboration (16).",
+        },
+      ],
+      pillars: [
+        {
+          id: "probe",
+          title: "Probe Ideas, Find Patterns",
+          description:
+            "I start with sharp questions: what data is missing, which assumptions are weak, and which signals can be measured.",
+        },
+        {
+          id: "connect",
+          title: "Connect People & Insight",
+          description:
+            "Findings matter when they can be explained. I translate lab, event, and data observations into language teams can act on.",
+        },
+        {
+          id: "build",
+          title: "Turn Ideas into Systems",
+          description:
+            "From brainstorming to checklists, queries, dashboards, or rundowns — I push ideas until they have an operational form.",
+        },
+        {
+          id: "adapt",
+          title: "Adaptive, Still Accountable",
+          description:
+            "A packed work–study schedule trains me to move fast without dropping documentation quality or follow-through.",
+        },
+      ],
+      bigFiveTitle: "Big Five · My Work Snapshot",
+      bigFive: [
+        {
+          id: "o",
+          label: "Openness",
+          score: 51,
+          level: "Average",
+          note: "Open to new ideas without losing practical focus.",
+        },
+        {
+          id: "c",
+          label: "Conscientiousness",
+          score: 51,
+          level: "Average",
+          note: "Structured enough for inventory, LPJ, and deadlines.",
+        },
+        {
+          id: "e",
+          label: "Extraversion",
+          score: 66,
+          level: "High",
+          note: "High energy for coordination, presenting, and debate.",
+        },
+        {
+          id: "a",
+          label: "Agreeableness",
+          score: 49,
+          level: "Average",
+          note: "Collaborative, yet firm when challenging weak ideas.",
+        },
+        {
+          id: "n",
+          label: "Neuroticism",
+          score: 43,
+          level: "Average",
+          note: "Steady enough for work + study pressure.",
+        },
       ],
     },
     experience: {

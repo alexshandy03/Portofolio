@@ -4,6 +4,7 @@ import { DataToolkit } from "@/components/DataToolkit";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { Footer } from "@/components/Footer";
 import { HeroAbout } from "@/components/HeroAbout";
+import { HowIWork } from "@/components/HowIWork";
 import { Navbar } from "@/components/Navbar";
 import { TechMarquee } from "@/components/TechMarquee";
 
@@ -15,6 +16,7 @@ export default function Home() {
       <HeroAbout />
       <TechMarquee />
       <DataToolkit />
+      <HowIWork />
       <ExperienceSection />
       <AcademicLabSection />
       <ContactCTA />
