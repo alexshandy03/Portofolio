@@ -6,6 +6,10 @@ export const metadata: Metadata = {
   title: "Alexandra Brigita Shandy | Data Science & Analytics Portfolio",
   description:
     "Bilingual Data Science & Data Analyst portfolio of Alexandra Brigita Shandy — Cakrawala University Data Science student, SGA Intern, and Laboratory & Environmental Staff.",
+  icons: {
+    icon: [{ url: "/images/quadrifoglio-logo.png", type: "image/png" }],
+    apple: [{ url: "/images/quadrifoglio-logo.png", type: "image/png" }],
+  },
 };
 
   export default function RootLayout({

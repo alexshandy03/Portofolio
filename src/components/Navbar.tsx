@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { BarChart3, Globe, Menu, X } from "lucide-react";
+import Image from "next/image";
+import { Globe, Menu, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
@@ -18,8 +19,15 @@ export function Navbar() {
           href="#about"
           className="group flex items-center gap-2.5 text-left focus:outline-none"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-600 text-white shadow-sm shadow-emerald-900/20 transition-transform group-hover:scale-105">
-            <BarChart3 className="h-5 w-5" />
+          <span className="relative h-10 w-10 overflow-hidden rounded-xl border border-emerald-900/10 shadow-sm shadow-emerald-900/15 transition-transform group-hover:scale-105">
+            <Image
+              src="/images/quadrifoglio-logo.png"
+              alt="Quadrifoglio logo"
+              fill
+              sizes="40px"
+              className="object-cover"
+              priority
+            />
           </span>
           <div>
             <span className="block text-sm font-bold tracking-tight text-slate-900 sm:text-base">
